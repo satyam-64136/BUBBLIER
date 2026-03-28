@@ -197,6 +197,18 @@ body:has(button:hover) #cursor-follower { width: 56px; height: 56px; border-colo
   inset: 0;
   z-index: 0;
 }
+/* ---- HERO VIDEO + CANVAS (FIX 2) ---- */
+/* Canvas sits behind the video. When frame sequence is loaded,
+   JS hides the video and promotes canvas as the visual. */
+#heroCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: none; /* shown by JS when frames are ready */
+  will-change: transform;
+}
 #heroVideo {
   width: 100%; height: 100%;
   object-fit: cover;
@@ -333,6 +345,7 @@ body:has(button:hover) #cursor-follower { width: 56px; height: 56px; border-colo
 }
 
 /* ---- MARQUEE ---- */
+/* FIX 3: CSS animation removed — GSAP horizontal loop handles motion (no jitter) */
 .marquee-section {
   overflow: hidden;
   padding: 22px 0;
@@ -342,21 +355,25 @@ body:has(button:hover) #cursor-follower { width: 56px; height: 56px; border-colo
 }
 .marquee-track {
   display: flex;
-  gap: 48px;
+  gap: 0;
   white-space: nowrap;
-  animation: marquee 30s linear infinite;
+  will-change: transform;
+}
+.marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 48px;
+  padding-right: 48px;
+  flex-shrink: 0;
 }
 .marquee-track span {
   font-family: var(--font-display);
   font-size: 14px;
   letter-spacing: 0.2em;
   color: var(--text-muted);
+  flex-shrink: 0;
 }
 .marquee-track .dot { color: var(--coral); }
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
 
 /* ---- SECTION SHARED ---- */
 .section-tag {
@@ -761,6 +778,17 @@ body:has(button:hover) #cursor-follower { width: 56px; height: 56px; border-colo
   color: var(--text-primary);
   letter-spacing: 0.06em;
 }
+/* FIX 5: View More button */
+.gallery-view-more {
+  margin-top: 48px;
+  text-align: center;
+  display: none; /* shown only on mobile via media query */
+}
+.gallery-view-more .btn-outline {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+}
 
 /* ---- CTA ---- */
 .cta-section {
@@ -973,32 +1001,177 @@ body:has(button:hover) #cursor-follower { width: 56px; height: 56px; border-colo
   .footer-top { grid-template-columns: 1fr 1fr; }
   .about-grid { gap: 60px; }
 }
+
+/* ============================================================
+   FIX 1 · TABLET — hero, menu, gallery, sections
+============================================================ */
 @media (max-width: 900px) {
-  .menu-grid { grid-template-columns: repeat(2, 1fr); }
+  /* Menu: 2-col on tablet */
+  .menu-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .menu-img-wrap { height: 220px; }
+
   .about-grid { grid-template-columns: 1fr; }
   .about-visual { height: 380px; }
-  .masonry-grid { grid-template-columns: repeat(2, 1fr); }
+
+  /* Gallery: 2-col on tablet, fix wide span */
+  .masonry-grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 200px;
+    gap: 12px;
+  }
   .masonry-item.wide { grid-column: span 1; }
+  .masonry-item.tall { grid-row: span 1; }
+
+  /* Sections: trim vertical padding */
+  .features-section,
+  .menu-section,
+  .about-section,
+  .gallery-section { padding: clamp(60px, 10vw, 140px) 0; }
+  .section-header { margin-bottom: 48px; }
+  .section-title { font-size: clamp(36px, 7vw, 70px); }
 }
+
+/* ============================================================
+   FIX 1 · MOBILE 768px — hero safe zone, nav, gallery
+============================================================ */
 @media (max-width: 768px) {
-  #navbar { padding: 20px 30px; }
-  #navbar.scrolled { padding: 14px 30px; }
+  /* Cursor off on touch */
+  #cursor, #cursor-follower { display: none; }
+  body { cursor: auto; }
+  button { cursor: pointer; }
+
+  /* Navbar */
+  #navbar { padding: 18px 24px; }
+  #navbar.scrolled { padding: 12px 24px; }
   .nav-links { display: none; }
   .hamburger { display: flex; }
-  .hero-content { padding: 0 30px 100px; }
+
+  /* --- HERO MOBILE SAFE ZONE --- */
+  #hero { align-items: flex-end; }
+  .hero-overlay {
+    background:
+      linear-gradient(to right, rgba(10,10,10,0.92) 0%, rgba(10,10,10,0.7) 70%, rgba(10,10,10,0.5) 100%),
+      linear-gradient(to top, rgba(10,10,10,0.98) 0%, rgba(10,10,10,0.4) 55%, transparent 100%);
+  }
+  .hero-content {
+    padding: 0 20px 36px;
+    max-width: 100%;
+    width: 100%;
+  }
+  .hero-eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    margin-bottom: 14px;
+  }
+  .hero-title {
+    font-size: clamp(52px, 16vw, 88px);
+    line-height: 0.9;
+    margin-bottom: 16px;
+  }
+  .hero-sub {
+    font-size: clamp(14px, 4vw, 17px);
+    margin-bottom: 28px;
+    line-height: 1.55;
+  }
+  .btn-primary {
+    padding: 14px 28px;
+    font-size: 12px;
+    gap: 10px;
+  }
+  .btn-primary svg { width: 15px; height: 15px; }
+
+  /* Hide badge & reposition scroll indicator */
   .hero-badge { display: none; }
-  .scroll-indicator { right: 30px; }
-  .container { padding: 0 24px; }
-  .features-grid { grid-template-columns: 1fr; gap: 16px; }
-  .menu-grid { grid-template-columns: 1fr; }
-  .footer-top { grid-template-columns: 1fr 1fr; gap: 40px; }
-  .masonry-grid { grid-template-columns: 1fr; }
-  .masonry-item.tall { grid-row: span 1; }
+  .scroll-indicator { display: none; }
+
+  /* Container */
+  .container { padding: 0 20px; }
+
+  /* Features: single col */
+  .features-grid { grid-template-columns: 1fr; gap: 14px; }
+  .feature-card { padding: 28px 24px; }
+  .feature-card h3 { font-size: 20px; }
+  .feature-card p { font-size: 13px; }
+  .card-num { font-size: 36px; }
+
+  /* FIX 4 · Menu mobile: 2-col compact */
+  .menu-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  .menu-img-wrap { height: 160px; }
+  .menu-info h4 { font-size: 13px; }
+  .menu-info span { font-size: 16px; }
+  .menu-info { padding: 12px 2px 6px; }
+  .menu-overlay p { font-size: 12px; }
+  .menu-cta { font-size: 10px; padding: 8px 16px; }
+
+  /* FIX 5 · Gallery mobile: 2-col */
+  .masonry-grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 160px;
+    gap: 10px;
+  }
+  .masonry-item.wide,
+  .masonry-item.tall { grid-column: span 1; grid-row: span 1; }
+  .gallery-hover { display: none; } /* touch-safe: no hover overlay */
+  /* Show only first 4 items; rest revealed by View More */
+  .masonry-item:nth-child(n+5) { display: none; }
+  .masonry-item:nth-child(n+5).gallery-visible { display: block; }
+  .gallery-view-more { display: block; }
+
+  /* About */
+  .about-visual { height: 320px; }
+  .about-stat-card { bottom: 10px; right: -10px; padding: 14px 18px; }
+  .about-stat-card2 { top: 10px; right: -10px; padding: 14px 18px; }
+  .stat-num { font-size: 28px; }
+  .about-values { grid-template-columns: 1fr; gap: 16px; }
+
+  /* Sections vertical padding */
+  .features-section,
+  .menu-section,
+  .about-section,
+  .gallery-section { padding: 72px 0; }
+  .cta-section { padding: 100px 20px; }
+  .section-header { margin-bottom: 40px; }
+
+  /* Footer */
+  .footer-top { grid-template-columns: 1fr 1fr; gap: 32px; }
+  .footer { padding: 60px 0 32px; }
 }
+
+/* ============================================================
+   FIX 1 · SMALL MOBILE 480px — tightest breakpoint
+============================================================ */
 @media (max-width: 480px) {
-  .hero-content { padding: 0 20px 80px; }
-  .footer-top { grid-template-columns: 1fr; }
-  .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+  .hero-title { font-size: clamp(46px, 18vw, 72px); }
+  .hero-content { padding: 0 16px 28px; }
+  .hero-sub { font-size: 13px; }
+  .btn-primary { padding: 12px 22px; font-size: 11px; }
+
+  /* Menu: keep 2-col but even tighter */
+  .menu-grid { gap: 10px; }
+  .menu-img-wrap { height: 140px; }
+  .menu-info h4 { font-size: 12px; }
+  .menu-info span { font-size: 14px; }
+
+  /* Gallery: keep 2-col */
+  .masonry-grid { grid-auto-rows: 130px; gap: 8px; }
+
+  /* FIX 6 · Sections: reduce padding for compact viewport fit */
+  .features-section,
+  .menu-section,
+  .about-section,
+  .gallery-section { padding: 56px 0; }
+  .cta-section { padding: 80px 16px; }
+  .section-title { font-size: clamp(32px, 11vw, 54px); }
+  .cta-title { font-size: clamp(38px, 13vw, 66px); }
+  .section-header { margin-bottom: 32px; }
+
+  /* Footer */
+  .footer-top { grid-template-columns: 1fr; gap: 28px; }
+  .footer-bottom { flex-direction: column; gap: 10px; text-align: center; }
+  .footer { padding: 48px 0 28px; }
 }
 
 /* ---- SELECTION ---- */
