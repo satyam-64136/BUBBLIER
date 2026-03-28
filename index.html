@@ -59,6 +59,10 @@
   <!-- ====== HERO ====== -->
   <section id="hero">
     <div class="hero-video-wrap">
+      <!-- FIX 2: Canvas replaces video for scroll-based frame animation.
+           Falls back gracefully to poster image if no frames supplied.
+           Set window.BUBBLE_FRAMES_PATH and window.BUBBLE_FRAME_COUNT to activate. -->
+      <canvas id="heroCanvas" aria-hidden="true"></canvas>
       <video
         id="heroVideo"
         autoplay
@@ -103,18 +107,33 @@
   </section>
 
   <!-- ====== MARQUEE ====== -->
+  <!-- FIX 3: Restructured for GSAP infinite loop — no CSS animation, no jitter -->
   <div class="marquee-section">
-    <div class="marquee-track">
-      <span>TARO MILK TEA</span><span class="dot">✦</span>
-      <span>BROWN SUGAR BOBA</span><span class="dot">✦</span>
-      <span>MANGO MATCHA</span><span class="dot">✦</span>
-      <span>PASSION FRUIT</span><span class="dot">✦</span>
-      <span>THAI MILK TEA</span><span class="dot">✦</span>
-      <span>JASMINE BLOOM</span><span class="dot">✦</span>
-      <span>TARO MILK TEA</span><span class="dot">✦</span>
-      <span>BROWN SUGAR BOBA</span><span class="dot">✦</span>
-      <span>MANGO MATCHA</span><span class="dot">✦</span>
-      <span>PASSION FRUIT</span><span class="dot">✦</span>
+    <div class="marquee-track" id="marqueeTrack">
+      <div class="marquee-item">
+        <span>TARO MILK TEA</span><span class="dot">✦</span>
+        <span>BROWN SUGAR BOBA</span><span class="dot">✦</span>
+        <span>MANGO MATCHA</span><span class="dot">✦</span>
+        <span>PASSION FRUIT</span><span class="dot">✦</span>
+        <span>THAI MILK TEA</span><span class="dot">✦</span>
+        <span>JASMINE BLOOM</span><span class="dot">✦</span>
+      </div>
+      <div class="marquee-item" aria-hidden="true">
+        <span>TARO MILK TEA</span><span class="dot">✦</span>
+        <span>BROWN SUGAR BOBA</span><span class="dot">✦</span>
+        <span>MANGO MATCHA</span><span class="dot">✦</span>
+        <span>PASSION FRUIT</span><span class="dot">✦</span>
+        <span>THAI MILK TEA</span><span class="dot">✦</span>
+        <span>JASMINE BLOOM</span><span class="dot">✦</span>
+      </div>
+      <div class="marquee-item" aria-hidden="true">
+        <span>TARO MILK TEA</span><span class="dot">✦</span>
+        <span>BROWN SUGAR BOBA</span><span class="dot">✦</span>
+        <span>MANGO MATCHA</span><span class="dot">✦</span>
+        <span>PASSION FRUIT</span><span class="dot">✦</span>
+        <span>THAI MILK TEA</span><span class="dot">✦</span>
+        <span>JASMINE BLOOM</span><span class="dot">✦</span>
+      </div>
     </div>
   </div>
 
@@ -364,6 +383,13 @@
           <div class="gallery-img" style="background: linear-gradient(160deg, #FF6B4A, #6B3FA0, #1E3A5F);"></div>
           <div class="gallery-hover"><span>The Studio</span></div>
         </div>
+      </div>
+      <!-- FIX 5: View More button — initially hides items beyond 6 on mobile -->
+      <div class="gallery-view-more">
+        <button class="btn-outline" id="galleryViewMore">
+          <span>View More</span>
+          <svg viewBox="0 0 24 24" fill="none" width="16" height="16"><path d="M12 5v14M5 12l7 7 7-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
       </div>
     </div>
   </section>
