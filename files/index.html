@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bubblier — Sip the Vibe</title>
+  <meta name="description" content="Premium bubble tea crafted for those who sip with intention." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ====== LOADER ====== -->
+  <div id="loader">
+    <div class="loader-inner">
+      <svg class="loader-logo" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="40" cy="40" r="36" stroke="#FF6B4A" stroke-width="1.5"/>
+        <circle cx="40" cy="40" r="10" fill="#FF6B4A" opacity="0"/>
+        <circle cx="27" cy="56" r="5" fill="#FF6B4A" opacity="0"/>
+        <circle cx="40" cy="60" r="4" fill="#FF6B4A" opacity="0"/>
+        <circle cx="53" cy="56" r="6" fill="#FF6B4A" opacity="0"/>
+      </svg>
+      <p class="loader-text">BUBBLIER</p>
+    </div>
+  </div>
+
+  <!-- ====== CURSOR ====== -->
+  <div id="cursor"></div>
+  <div id="cursor-follower"></div>
+
+  <!-- ====== NAVBAR ====== -->
+  <nav id="navbar">
+    <a href="#hero" class="nav-logo">BUBBLIER</a>
+    <ul class="nav-links">
+      <li><a href="#hero" class="nav-link">Home</a></li>
+      <li><a href="#features" class="nav-link">Menu</a></li>
+      <li><a href="#about" class="nav-link">About</a></li>
+      <li><a href="#gallery" class="nav-link">Gallery</a></li>
+      <li><a href="#contact" class="nav-link">Contact</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile Nav -->
+  <div class="mobile-nav" id="mobileNav">
+    <ul>
+      <li><a href="#hero" class="mobile-link">Home</a></li>
+      <li><a href="#features" class="mobile-link">Menu</a></li>
+      <li><a href="#about" class="mobile-link">About</a></li>
+      <li><a href="#gallery" class="mobile-link">Gallery</a></li>
+      <li><a href="#contact" class="mobile-link">Contact</a></li>
+    </ul>
+  </div>
+
+  <!-- ====== HERO ====== -->
+  <section id="hero">
+    <div class="hero-video-wrap">
+      <!-- FIX 2: Canvas replaces video for scroll-based frame animation.
+           Falls back gracefully to poster image if no frames supplied.
+           Set window.BUBBLE_FRAMES_PATH and window.BUBBLE_FRAME_COUNT to activate. -->
+      <canvas id="heroCanvas" aria-hidden="true"></canvas>
+      <video
+        id="heroVideo"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="auto"
+        poster="assets/hero-poster.jpg"
+      >
+        <source src="assets/hero.mp4" type="video/mp4" />
+      </video>
+      <div class="hero-overlay"></div>
+    </div>
+
+    <div class="hero-content">
+      <span class="hero-eyebrow">Est. 2024 · Premium Bubble Tea</span>
+      <h1 class="hero-title">
+        <span class="line-wrap"><span class="line">Sip the</span></span>
+        <span class="line-wrap"><span class="line hero-accent">Vibe.</span></span>
+      </h1>
+      <p class="hero-sub">Crafted for those who taste life differently.</p>
+      <a href="#features" class="btn-primary">
+        <span>Explore Menu</span>
+        <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+
+    <div class="scroll-indicator">
+      <span>Scroll</span>
+      <div class="scroll-line"><div class="scroll-dot"></div></div>
+    </div>
+
+    <div class="hero-badge">
+      <svg viewBox="0 0 100 100" class="badge-svg">
+        <path id="circlePath" d="M 50,50 m -37,0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0"/>
+        <text font-size="11.5" fill="#FF6B4A" font-family="DM Sans">
+          <textPath href="#circlePath">FRESH · CRAFTED · PREMIUM · BUBBLE TEA ·</textPath>
+        </text>
+      </svg>
+      <div class="badge-icon">✦</div>
+    </div>
+  </section>
+
+  <!-- ====== MARQUEE ====== -->
+  <!-- FIX 3: Restructured for GSAP infinite loop — no CSS animation, no jitter -->
+  <div class="marquee-section">
+    <div class="marquee-track" id="marqueeTrack">
+      <div class="marquee-item">
+        <span>TARO MILK TEA</span><span class="dot">✦</span>
+        <span>BROWN SUGAR BOBA</span><span class="dot">✦</span>
+        <span>MANGO MATCHA</span><span class="dot">✦</span>
+        <span>PASSION FRUIT</span><span class="dot">✦</span>
+        <span>THAI MILK TEA</span><span class="dot">✦</span>
+        <span>JASMINE BLOOM</span><span class="dot">✦</span>
+      </div>
+      <div class="marquee-item" aria-hidden="true">
+        <span>TARO MILK TEA</span><span class="dot">✦</span>
+        <span>BROWN SUGAR BOBA</span><span class="dot">✦</span>
+        <span>MANGO MATCHA</span><span class="dot">✦</span>
+        <span>PASSION FRUIT</span><span class="dot">✦</span>
+        <span>THAI MILK TEA</span><span class="dot">✦</span>
+        <span>JASMINE BLOOM</span><span class="dot">✦</span>
+      </div>
+      <div class="marquee-item" aria-hidden="true">
+        <span>TARO MILK TEA</span><span class="dot">✦</span>
+        <span>BROWN SUGAR BOBA</span><span class="dot">✦</span>
+        <span>MANGO MATCHA</span><span class="dot">✦</span>
+        <span>PASSION FRUIT</span><span class="dot">✦</span>
+        <span>THAI MILK TEA</span><span class="dot">✦</span>
+        <span>JASMINE BLOOM</span><span class="dot">✦</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== FEATURES ====== -->
+  <section id="features" class="features-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Why Bubblier</span>
+        <h2 class="section-title">Made with <em>intention</em></h2>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card" data-tilt>
+          <div class="card-glow"></div>
+          <div class="feature-icon">
+            <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="#FF6B4A" stroke-width="1"/><path d="M14 30c3-6 17-6 20 0" stroke="#FF6B4A" stroke-width="1.5" stroke-linecap="round"/><circle cx="18" cy="20" r="2" fill="#FF6B4A"/><circle cx="30" cy="20" r="2" fill="#FF6B4A"/></svg>
+          </div>
+          <h3>Farm-Fresh Ingredients</h3>
+          <p>Every sip starts at the source. We partner with single-origin farms to bring you flavors that are alive, vibrant, and uncompromised.</p>
+          <span class="card-num">01</span>
+        </div>
+        <div class="feature-card" data-tilt>
+          <div class="card-glow"></div>
+          <div class="feature-icon">
+            <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="#FF6B4A" stroke-width="1"/><path d="M16 32V20a8 8 0 0116 0v12" stroke="#FF6B4A" stroke-width="1.5" stroke-linecap="round"/><path d="M20 32h8" stroke="#FF6B4A" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+          <h3>Custom Flavors</h3>
+          <p>Mix, match, and make it yours. Choose your base, sweetness, ice level, and toppings — infinite combinations, zero compromises.</p>
+          <span class="card-num">02</span>
+        </div>
+        <div class="feature-card" data-tilt>
+          <div class="card-glow"></div>
+          <div class="feature-icon">
+            <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="#FF6B4A" stroke-width="1"/><path d="M24 14v20M14 24h20" stroke="#FF6B4A" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+          <h3>Quality Obsessed</h3>
+          <p>We test every batch. Our boba pearls are cooked fresh every four hours. Quality isn't a feature here — it's the foundation.</p>
+          <span class="card-num">03</span>
+        </div>
+        <div class="feature-card" data-tilt>
+          <div class="card-glow"></div>
+          <div class="feature-icon">
+            <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="#FF6B4A" stroke-width="1"/><path d="M16 28c0-4.4 3.6-8 8-8s8 3.6 8 8" stroke="#FF6B4A" stroke-width="1.5" stroke-linecap="round"/><circle cx="24" cy="18" r="2" fill="#FF6B4A"/></svg>
+          </div>
+          <h3>Sustainably Sourced</h3>
+          <p>Planet-positive packaging. Carbon-conscious supply chains. Feeling good about what you sip extends to the earth beneath your feet.</p>
+          <span class="card-num">04</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== MENU PREVIEW — Fan Favorites (4 items + View Full Menu) ====== -->
+  <section id="menu" class="menu-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Fan Favorites</span>
+        <h2 class="section-title">Taste the <em>collection</em></h2>
+      </div>
+      <div class="menu-grid">
+
+        <div class="menu-card">
+          <div class="menu-img-wrap">
+            <div class="menu-img" style="background: linear-gradient(135deg, #6B3FA0 0%, #C084FC 50%, #F0ABFC 100%);">
+              <div class="drink-visual taro"></div>
+            </div>
+            <div class="menu-overlay">
+              <p>A creamy, earthy blend with silky taro sweetness and perfectly chewy pearls.</p>
+              <a href="menu.html" class="menu-cta">Order Now</a>
+            </div>
+          </div>
+          <div class="menu-info">
+            <h4>Taro Milk Tea</h4>
+            <span>₹299</span>
+          </div>
+        </div>
+
+        <div class="menu-card">
+          <div class="menu-img-wrap">
+            <div class="menu-img" style="background: linear-gradient(135deg, #78350F 0%, #D97706 50%, #FDE68A 100%);">
+              <div class="drink-visual brown"></div>
+            </div>
+            <div class="menu-overlay">
+              <p>Rich caramelised brown sugar syrup swirled through silky fresh milk. Pure comfort.</p>
+              <a href="menu.html" class="menu-cta">Order Now</a>
+            </div>
+          </div>
+          <div class="menu-info">
+            <h4>Brown Sugar Boba</h4>
+            <span>₹329</span>
+          </div>
+        </div>
+
+        <div class="menu-card">
+          <div class="menu-img-wrap">
+            <div class="menu-img" style="background: linear-gradient(135deg, #14532D 0%, #4ADE80 50%, #D9F99D 100%);">
+              <div class="drink-visual matcha"></div>
+            </div>
+            <div class="menu-overlay">
+              <p>Japanese ceremonial matcha meets tropical mango. Complex, bright, and unforgettable.</p>
+              <a href="menu.html" class="menu-cta">Order Now</a>
+            </div>
+          </div>
+          <div class="menu-info">
+            <h4>Mango Matcha</h4>
+            <span>₹349</span>
+          </div>
+        </div>
+
+        <div class="menu-card">
+          <div class="menu-img-wrap">
+            <div class="menu-img" style="background: linear-gradient(135deg, #FF6B4A 0%, #FF9F7A 50%, #FFD4C7 100%);">
+              <div class="drink-visual passion"></div>
+            </div>
+            <div class="menu-overlay">
+              <p>Tangy passion fruit with lychee jelly and a hint of hibiscus. Sunshine in a cup.</p>
+              <a href="menu.html" class="menu-cta">Order Now</a>
+            </div>
+          </div>
+          <div class="menu-info">
+            <h4>Passion Fruit Bliss</h4>
+            <span>₹319</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- PART 4 — View Full Menu CTA -->
+      <div class="menu-view-all">
+        <a href="menu.html" class="btn-view-menu">
+          <span>View Full Menu</span>
+          <svg viewBox="0 0 24 24" fill="none" width="18" height="18">
+            <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ====== ABOUT ====== -->
+  <section id="about" class="about-section">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-visual">
+          <div class="about-img-wrap">
+            <div class="about-img-bg"></div>
+            <div class="about-img-inner">
+              <div class="about-cup">
+                <div class="cup-body">
+                  <div class="cup-liquid"></div>
+                  <div class="cup-pearls">
+                    <div class="pearl"></div><div class="pearl"></div><div class="pearl"></div>
+                    <div class="pearl"></div><div class="pearl"></div><div class="pearl"></div>
+                    <div class="pearl"></div><div class="pearl"></div><div class="pearl"></div>
+                  </div>
+                </div>
+                <div class="cup-straw"></div>
+                <div class="cup-lid"></div>
+              </div>
+            </div>
+          </div>
+          <div class="about-stat-card">
+            <span class="stat-num">50+</span>
+            <span class="stat-label">Unique flavors</span>
+          </div>
+          <div class="about-stat-card2">
+            <span class="stat-num">100K+</span>
+            <span class="stat-label">Happy sippers</span>
+          </div>
+        </div>
+        <div class="about-text">
+          <span class="section-tag">Our Story</span>
+          <h2 class="section-title">Born from a <em>love</em> of craft</h2>
+          <p class="about-p">Bubblier started in a tiny kitchen in 2024, born from one simple belief: that bubble tea deserved to be taken seriously. Not just as a trend — but as a craft.</p>
+          <p class="about-p">We obsess over every detail. The temperature of our tea steeps. The cook time of every pearl. The ratio of milk to tea. It sounds intense — but the result speaks for itself.</p>
+          <div class="about-divider"></div>
+          <div class="about-values">
+            <div class="value-item">
+              <span class="value-label">Mission</span>
+              <p>Make exceptional bubble tea accessible — one cup at a time.</p>
+            </div>
+            <div class="value-item">
+              <span class="value-label">Vision</span>
+              <p>Become the world's most loved crafted beverage brand.</p>
+            </div>
+          </div>
+          <a href="#contact" class="btn-outline">Get in Touch</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== GALLERY ====== -->
+  <section id="gallery" class="gallery-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Gallery</span>
+        <h2 class="section-title">Visual <em>stories</em></h2>
+      </div>
+      <div class="masonry-grid">
+        <div class="masonry-item tall">
+          <div class="gallery-img" style="background: linear-gradient(160deg, #6B3FA0, #C084FC, #F5D0FE);"></div>
+          <div class="gallery-hover"><span>Taro Dreams</span></div>
+        </div>
+        <div class="masonry-item">
+          <div class="gallery-img" style="background: linear-gradient(160deg, #78350F, #D97706, #FDE68A);"></div>
+          <div class="gallery-hover"><span>Brown Sugar Love</span></div>
+        </div>
+        <div class="masonry-item">
+          <div class="gallery-img" style="background: linear-gradient(160deg, #14532D, #22C55E, #D9F99D);"></div>
+          <div class="gallery-hover"><span>Matcha Mornings</span></div>
+        </div>
+        <div class="masonry-item wide">
+          <div class="gallery-img" style="background: linear-gradient(160deg, #FF6B4A, #FF9F7A, #FFD4C7);"></div>
+          <div class="gallery-hover"><span>Passion & Sun</span></div>
+        </div>
+        <div class="masonry-item">
+          <div class="gallery-img" style="background: linear-gradient(160deg, #1E3A5F, #3B82F6, #BAE6FD);"></div>
+          <div class="gallery-hover"><span>Jasmine Nights</span></div>
+        </div>
+        <div class="masonry-item tall">
+          <div class="gallery-img" style="background: linear-gradient(160deg, #7C2D12, #EA580C, #FED7AA);"></div>
+          <div class="gallery-hover"><span>Thai Classic</span></div>
+        </div>
+        <div class="masonry-item">
+          <div class="gallery-img" style="background: linear-gradient(160deg, #FF6B4A, #6B3FA0, #1E3A5F);"></div>
+          <div class="gallery-hover"><span>The Studio</span></div>
+        </div>
+      </div>
+      <!-- FIX 5: View More button — initially hides items beyond 6 on mobile -->
+      <div class="gallery-view-more">
+        <button class="btn-outline" id="galleryViewMore">
+          <span>View More</span>
+          <svg viewBox="0 0 24 24" fill="none" width="16" height="16"><path d="M12 5v14M5 12l7 7 7-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== CTA ====== -->
+  <section id="cta" class="cta-section">
+    <div class="cta-bg"></div>
+    <div class="cta-content">
+      <span class="section-tag">Don't wait</span>
+      <h2 class="cta-title">Ready to sip<br>something <em>extraordinary?</em></h2>
+      <p>Join thousands of bubble tea lovers who've made Bubblier part of their ritual.</p>
+      <a href="#menu" class="btn-glow">
+        <span>Order Your First Cup</span>
+        <div class="btn-glow-ring"></div>
+      </a>
+    </div>
+    <div class="cta-floats">
+      <div class="float-bubble b1"></div>
+      <div class="float-bubble b2"></div>
+      <div class="float-bubble b3"></div>
+      <div class="float-bubble b4"></div>
+      <div class="float-bubble b5"></div>
+    </div>
+  </section>
+
+  <!-- ====== CONTACT / FOOTER ====== -->
+  <footer id="contact" class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <p class="footer-logo">BUBBLIER</p>
+          <p class="footer-tagline">Sip the vibe.</p>
+          <p class="footer-desc">Premium bubble tea crafted with love, served with intention. Find us in your city.</p>
+        </div>
+        <div class="footer-links-group">
+          <h5>Navigate</h5>
+          <ul>
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+          </ul>
+        </div>
+        <div class="footer-links-group">
+          <h5>Company</h5>
+          <ul>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Press</a></li>
+            <li><a href="#">Sustainability</a></li>
+            <li><a href="#">Blog</a></li>
+          </ul>
+        </div>
+        <div class="footer-social-group">
+          <h5>Follow us</h5>
+          <div class="social-icons">
+            <a href="#" class="social-icon" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+            </a>
+            <a href="#" class="social-icon" aria-label="Twitter">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M4 4l16 16M4 20L20 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </a>
+            <a href="#" class="social-icon" aria-label="TikTok">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M9 12a4 4 0 100 8 4 4 0 000-8z" stroke="currentColor" stroke-width="1.5"/><path d="M13 8c0 4 3 5 5 5V9s-3-.5-5-5H9v11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a href="#" class="social-icon" aria-label="YouTube">
+              <svg viewBox="0 0 24 24" fill="none"><rect x="2" y="5" width="20" height="14" rx="4" stroke="currentColor" stroke-width="1.5"/><path d="M10 9l5 3-5 3V9z" fill="currentColor"/></svg>
+            </a>
+          </div>
+          <div class="newsletter">
+            <p>Get sip updates:</p>
+            <div class="newsletter-form">
+              <input type="email" placeholder="your@email.com" />
+              <button>→</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2024 Bubblier. All rights reserved.</p>
+        <p>Made with ✦ and a lot of boba.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <!-- Lenis Smooth Scroll -->
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

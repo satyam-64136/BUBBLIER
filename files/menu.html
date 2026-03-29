@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Full Menu — Bubblier</title>
+  <meta name="description" content="Explore the complete Bubblier menu — milk teas, fruit teas, smoothies, blends, and more." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="menu.css" />
+</head>
+<body class="menu-page">
+
+  <!-- CURSOR -->
+  <div id="cursor"></div>
+  <div id="cursor-follower"></div>
+
+  <!-- PAGE LOADER -->
+  <div id="menuLoader">
+    <div class="loader-inner">
+      <svg class="loader-logo" viewBox="0 0 80 80" fill="none">
+        <circle cx="40" cy="40" r="36" stroke="#FF6B4A" stroke-width="1.5"/>
+        <circle cx="40" cy="40" r="10" fill="#FF6B4A" opacity="0"/>
+        <circle cx="27" cy="56" r="5" fill="#FF6B4A" opacity="0"/>
+        <circle cx="40" cy="60" r="4" fill="#FF6B4A" opacity="0"/>
+        <circle cx="53" cy="56" r="6" fill="#FF6B4A" opacity="0"/>
+      </svg>
+      <p class="loader-text">BUBBLIER</p>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav id="navbar" class="scrolled">
+    <a href="index.html" class="nav-logo">BUBBLIER</a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="index.html#features" class="nav-link">About</a></li>
+      <li><a href="menu.html" class="nav-link active-link">Menu</a></li>
+      <li><a href="index.html#gallery" class="nav-link">Gallery</a></li>
+      <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile Nav -->
+  <div class="mobile-nav" id="mobileNav">
+    <ul>
+      <li><a href="index.html" class="mobile-link">Home</a></li>
+      <li><a href="index.html#features" class="mobile-link">About</a></li>
+      <li><a href="menu.html" class="mobile-link">Menu</a></li>
+      <li><a href="index.html#gallery" class="mobile-link">Gallery</a></li>
+      <li><a href="index.html#contact" class="mobile-link">Contact</a></li>
+    </ul>
+  </div>
+
+  <!-- ====== MENU HERO ====== -->
+  <section class="menu-hero">
+    <div class="menu-hero-bg"></div>
+    <div class="menu-hero-content">
+      <span class="section-tag mh-tag">Full Menu</span>
+      <h1 class="menu-hero-title">
+        <span class="mh-line-wrap"><span class="mh-line">Every</span></span>
+        <span class="mh-line-wrap"><span class="mh-line mh-accent">Sip.</span></span>
+      </h1>
+      <p class="menu-hero-sub">Crafted drinks for every mood, every moment, every craving.</p>
+    </div>
+    <div class="menu-hero-floats">
+      <div class="mh-bubble b1"></div>
+      <div class="mh-bubble b2"></div>
+      <div class="mh-bubble b3"></div>
+    </div>
+  </section>
+
+  <!-- ====== STICKY CATEGORY NAV ====== -->
+  <nav class="cat-nav" id="catNav" aria-label="Menu categories">
+    <div class="cat-nav-inner">
+      <a href="#milk-teas"   class="cat-link active" data-target="milk-teas">Milk Teas</a>
+      <a href="#fruit-teas"  class="cat-link" data-target="fruit-teas">Fruit Teas</a>
+      <a href="#smoothies"   class="cat-link" data-target="smoothies">Smoothies</a>
+      <a href="#blends"      class="cat-link" data-target="blends">Blends</a>
+      <a href="#toppings"    class="cat-link" data-target="toppings">Toppings</a>
+      <a href="#options"     class="cat-link" data-target="options">Options</a>
+    </div>
+  </nav>
+
+  <!-- ====== MENU CONTENT ====== -->
+  <main class="menu-main">
+    <div class="container">
+
+      <!-- ── MILK TEAS ── -->
+      <section class="menu-cat-section" id="milk-teas">
+        <div class="menu-cat-header">
+          <span class="cat-num">01</span>
+          <div>
+            <h2 class="menu-cat-title">Milk Teas</h2>
+            <p class="menu-cat-desc">Creamy, rich, and deeply satisfying. Our signature line.</p>
+          </div>
+        </div>
+        <div class="menu-items-grid">
+
+          <div class="menu-item-card" data-tilt>
+            <div class="mic-visual" style="background: linear-gradient(135deg,#6B3FA0,#C084FC,#F0ABFC)">
+              <div class="mic-icon">🫧</div>
+            </div>
+            <div class="mic-body">
+              <div class="mic-top">
+                <h3>Taro Milk Tea</h3>
+                <span class="mic-badge bestseller">Bestseller</span>
+              </div>
+              <p>Creamy taro root blended with fresh milk and chewy tapioca pearls. The classic choice.</p>
+              <div class="mic-footer">
+                <span class="mic-price">₹299 / ₹349</span>
+                <span class="mic-sizes">M / L</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item-card" data-tilt>
+            <div class="mic-visual" style="background: linear-gradient(135deg,#78350F,#D97706,#FDE68A)">
+              <div class="mic-icon">🍮</div>
+            </div>
+            <div class="mic-body">
+              <div class="mic-top">
+                <h3>Brown Sugar Boba</h3>
+                <span class="mic-badge">Popular</span>
+              </div>
+              <p>Hand-crafted brown sugar syrup swirled through steamed fresh milk with tiger pearls.</p>
+              <div class="mic-footer">
+                <span class="mic-price">₹329 / ₹379</span>
+                <span class="mic-sizes">M / L</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item-card" data-tilt>
+            <div class="mic-visual" style="background: linear-gradient(135deg,#7C2D12,#EA580C,#FDBA74)">
+              <div class="mic-icon">🍵</div>
+            </div>
+            <div class="mic-body">
+              <div class="mic-top"><h3>Thai Milk Tea</h3></div>
+              <p>Spiced Assam black tea with condensed milk and a signature orange hue. The original.</p>
+              <div class="mic-footer">
+                <span class="mic-price">₹289 / ₹339</span>
+                <span class="mic-sizes">M / L</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item-card" data-tilt>
+            <div class="mic-visual" style="background: linear-gradient(135deg,#1E3A5F,#60A5FA,#BAE6FD)">
+              <div class="mic-icon">🌸</div>
+            </div>
+            <div class="mic-body">
+              <div class="mic-top"><h3>Jasmine Bloom</h3></div>
+              <p>Overnight-steeped jasmine blossoms with oat milk. Light, aromatic, and hauntingly smooth.</p>
+              <div class="mic-footer">
+                <span class="mic-price">₹309 / ₹359</span>
+                <span class="mic-sizes">M / L</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item-card" data-tilt>
+            <div class="mic-visual" style="background: linear-gradient(135deg,#1C1917,#57534E,#A8A29E)">
+              <div class="mic-icon">☕</div>
+            </div>
+            <div class="mic-body">
+              <div class="mic-top"><h3>Roasted Oolong</h3></div>
+              <p>Deep, nutty roasted oolong with whole milk. For those who like complexity in a cup.</p>
+              <div class="mic-footer">
+                <span class="mic-price">₹319 / ₹369</span>
+                <span class="mic-sizes">M / L</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item-card" data-tilt>
+            <div class="mic-visual" style="background: linear-gradient(135deg,#831843,#EC4899,#FBCFE8)">
+              <div class="mic-icon">🌺</div>
+            </div>
+            <div class="mic-body">
+              <div class="mic-top"><h3>Rose Lychee Milk Tea</h3><span class="mic-badge new">New</span></div>
+              <p>Delicate rose petals and fresh lychee in a creamy milk tea base. Romantic and refreshing.</p>
+              <div class="mic-footer">
+                <span class="mic-price">₹339 / ₹389</span>
+                <span class="mic-sizes">M / L</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ── FRUIT TEAS ── -->
+      <section class="menu-cat-section" id="fruit-teas">
+        <div class="menu-cat-header">
+          <span class="cat-num">02</span>
+          <div>
+            <h2 class="menu-cat-title">Fruit Teas</h2>
+            <p class="menu-cat-desc">Vibrant, refreshing, and naturally bright. Zero dairy, all flavor.</p>
+          </div>
+        </div>
+        <div class="menu-items-grid">
+
+          <div class="menu-item-card" data-tilt>
+            <div class="mic-visual" style="background: linear-gradient(135deg,#FF6B4A,#FF9F7A,#FFD4C7)">
+              <div class="mic-icon">🍊</div>
+            </div>
+            <div class="mic-body">
+              <div class="mic-top">
+                <h3>Passion Fruit Bliss</h3>
+                <span class="mic-badge bestseller">Bestseller</span>
+              </div>
+              <p>Tangy passion fruit with lychee jelly and hibiscus tea. Sunshine in every sip.</p>
+              <div class="mic-footer">
+                <span class="mic-price">₹319 / ₹369</span>
+                <span class="mic-sizes">M / L</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item-card" data-tilt>
+            <div class="mic-visual" style="background: linear-gradient(135deg,#14532D,#4ADE80,#D9F99D)">
+              <div class="mic-icon">🍈</div>
+            </div>
+            <div class="mic-body">
+              <div class="mic-top"><h3>Mango Green Tea</h3></div>
+              <p>Sencha green tea base layered with fresh mango purée and popping mango boba.</p>
+              <div class="mic-footer">
+                <span class="mic-price">₹309 / ₹359</span>
+                <span class="mic-sizes">M / L</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item-card" data-tilt>
+            <div class="mic-visual" style="background: linear-gradient(135deg,#7F1D1D,#EF4444,#FCA5A5)">
+              <div class="mic-icon">🍓</div>
+            </div>
+            <div class="mic-body">
+              <div class="mic-top"><h3>Strawberry Hibiscus</h3></div>
+              <p>Cold-brewed hibiscus tea with fresh strawberry purée and coconut jelly.</p>
+              <div class="mic-footer">
+                <span class="mic-price">₹299 / ₹349</span>
+                <span class="mic-sizes">M / L</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item-card" data-tilt>
+            <div class="mic-visual" style="background: linear-gradient(135deg,#134E4A,#2DD4BF,#CCFBF1)">
+              <div class="mic-icon">🍋</div>
+            </div>
+            <div class="mic-body">
+              <div class="mic-top"><h3>Yuzu Citrus</h3><span class="mic-badge new">New</span></div>
+              <p>Japanese yuzu with lemon, honey, and green tea. Tart, bright, and utterly addictive.</p>
+              <div class="mic-footer">
+                <span class="mic-price">₹329 / ₹379</span>
+                <span class="mic-sizes">M / L</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ── SMOOTHIES ── -->
+      <section class="menu-cat-section" id="smoothies">
+        <div class="menu-cat-header">
+          <span class="cat-num">03</span>
+          <div>
+            <h2 class="menu-cat-title">Smoothies</h2>
+            <p class="menu-cat-desc">Thick, blended, and dangerously good. Real fruit, every time.</p>
+          </div>
+        </div>
+        <div class="menu-items-grid">
+
+          <div class="menu-item-card" data-tilt>
+            <div class="mic-visual" style="background: linear-gradient(135deg,#6B3FA0,#A855F7,#E9D5FF)">
+              <div class="mic-icon">🫐</div>
+            </div>
+            <div class="mic-body">
+              <div class="mic-top"><h3>Taro Berry Smoothie</h3><span class="mic-badge bestseller">Bestseller</span></div>
+              <p>Frozen taro blended with mixed berries, oat milk, and crushed ice. Thick and dreamy.</p>
+              <div class="mic-footer">
+                <span class="mic-price">₹369 / ₹419</span>
+                <span class="mic-sizes">M / L</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item-card" data-tilt>
+            <div class="mic-visual" style="background: linear-gradient(135deg,#065F46,#10B981,#A7F3D0)">
+              <div class="mic-icon">🥭</div>
+            </div>
+            <div class="mic-body">
+              <div class="mic-top"><h3>Mango Matcha Fusion</h3></div>
+              <p>Ceremonial matcha blended with Alphonso mango and coconut cream. Bold, tropical, elite.</p>
+              <div class="mic-footer">
+                <span class="mic-price">₹389 / ₹439</span>
+                <span class="mic-sizes">M / L</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item-card" data-tilt>
+            <div class="mic-visual" style="background: linear-gradient(135deg,#9F1239,#F43F5E,#FCA5A5)">
+              <div class="mic-icon">🍑</div>
+            </div>
+            <div class="mic-body">
+              <div class="mic-top"><h3>Peach Rose Smoothie</h3></div>
+              <p>White peaches blended with rosewater and vanilla. Soft, floral, and indulgent.</p>
+              <div class="mic-footer">
+                <span class="mic-price">₹359 / ₹409</span>
+                <span class="mic-sizes">M / L</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ── BUBBLIER BLENDS ── -->
+      <section class="menu-cat-section" id="blends">
+        <div class="menu-cat-header">
+          <span class="cat-num">04</span>
+          <div>
+            <h2 class="menu-cat-title">Bubblier Blends</h2>
+            <p class="menu-cat-desc">Our signature creations — exclusive to Bubblier.</p>
+          </div>
+        </div>
+        <div class="menu-items-grid">
+
+          <div class="menu-item-card featured-card" data-tilt>
+            <div class="mic-visual tall-visual" style="background: linear-gradient(135deg,#FF6B4A,#6B3FA0,#1E3A5F)">
+              <div class="mic-icon lg-icon">✦</div>
+            </div>
+            <div class="mic-body">
+              <div class="mic-top"><h3>The Signature</h3><span class="mic-badge signature">Exclusive</span></div>
+              <p>Brown sugar tiger pearls, house-made taro foam, jasmine tea base, and a secret spice blend. Our most complex drink.</p>
+              <div class="mic-footer">
+                <span class="mic-price">₹449 / ₹499</span>
+                <span class="mic-sizes">M / L</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item-card" data-tilt>
+            <div class="mic-visual" style="background: linear-gradient(135deg,#1E3A5F,#6366F1,#C7D2FE)">
+              <div class="mic-icon">🌊</div>
+            </div>
+            <div class="mic-body">
+              <div class="mic-top"><h3>Ocean Dream</h3><span class="mic-badge new">New</span></div>
+              <p>Blue butterfly pea tea with coconut cream and lychee jelly. Colour-shifting and magical.</p>
+              <div class="mic-footer">
+                <span class="mic-price">₹399 / ₹449</span>
+                <span class="mic-sizes">M / L</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item-card" data-tilt>
+            <div class="mic-visual" style="background: linear-gradient(135deg,#78350F,#B45309,#FEF3C7)">
+              <div class="mic-icon">🍫</div>
+            </div>
+            <div class="mic-body">
+              <div class="mic-top"><h3>Dark Choco Caramel</h3></div>
+              <p>70% dark chocolate blended with salted caramel and whole milk. Decadent and unapologetic.</p>
+              <div class="mic-footer">
+                <span class="mic-price">₹419 / ₹469</span>
+                <span class="mic-sizes">M / L</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ── TOPPINGS ── -->
+      <section class="menu-cat-section" id="toppings">
+        <div class="menu-cat-header">
+          <span class="cat-num">05</span>
+          <div>
+            <h2 class="menu-cat-title">Toppings</h2>
+            <p class="menu-cat-desc">Add-ons that elevate every cup. Mix and match freely.</p>
+          </div>
+        </div>
+        <div class="toppings-grid">
+          <div class="topping-item">
+            <span class="topping-icon">⚫</span>
+            <span class="topping-name">Tapioca Pearls</span>
+            <span class="topping-price">+₹30</span>
+          </div>
+          <div class="topping-item">
+            <span class="topping-icon">🟠</span>
+            <span class="topping-name">Tiger Pearls</span>
+            <span class="topping-price">+₹40</span>
+          </div>
+          <div class="topping-item">
+            <span class="topping-icon">🟡</span>
+            <span class="topping-name">Mango Popping Boba</span>
+            <span class="topping-price">+₹50</span>
+          </div>
+          <div class="topping-item">
+            <span class="topping-icon">🌸</span>
+            <span class="topping-name">Lychee Jelly</span>
+            <span class="topping-price">+₹40</span>
+          </div>
+          <div class="topping-item">
+            <span class="topping-icon">🥥</span>
+            <span class="topping-name">Coconut Jelly</span>
+            <span class="topping-price">+₹40</span>
+          </div>
+          <div class="topping-item">
+            <span class="topping-icon">🍮</span>
+            <span class="topping-name">Pudding</span>
+            <span class="topping-price">+₹50</span>
+          </div>
+          <div class="topping-item">
+            <span class="topping-icon">☁️</span>
+            <span class="topping-name">Taro Foam</span>
+            <span class="topping-price">+₹60</span>
+          </div>
+          <div class="topping-item">
+            <span class="topping-icon">🧊</span>
+            <span class="topping-name">Aloe Vera</span>
+            <span class="topping-price">+₹35</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── OPTIONS ── -->
+      <section class="menu-cat-section" id="options">
+        <div class="menu-cat-header">
+          <span class="cat-num">06</span>
+          <div>
+            <h2 class="menu-cat-title">Customise Your Cup</h2>
+            <p class="menu-cat-desc">Your drink, your rules. Every option is free to adjust.</p>
+          </div>
+        </div>
+        <div class="options-grid">
+
+          <div class="options-card">
+            <h4>Size</h4>
+            <div class="options-list">
+              <div class="option-row"><span>Medium (500ml)</span><span>Base price</span></div>
+              <div class="option-row"><span>Large (700ml)</span><span>+₹50</span></div>
+            </div>
+          </div>
+
+          <div class="options-card">
+            <h4>Milk Options</h4>
+            <div class="options-list">
+              <div class="option-row"><span>Whole Milk</span><span>Included</span></div>
+              <div class="option-row"><span>Oat Milk</span><span>+₹30</span></div>
+              <div class="option-row"><span>Almond Milk</span><span>+₹30</span></div>
+              <div class="option-row"><span>Coconut Milk</span><span>+₹30</span></div>
+              <div class="option-row"><span>Soy Milk</span><span>+₹20</span></div>
+              <div class="option-row"><span>No Milk</span><span>Free</span></div>
+            </div>
+          </div>
+
+          <div class="options-card">
+            <h4>Sweetness Level</h4>
+            <div class="options-list">
+              <div class="option-row"><span>0% (No Sugar)</span><span></span></div>
+              <div class="option-row"><span>25% (Lightly Sweet)</span><span></span></div>
+              <div class="option-row highlighted-opt"><span>50% (Half Sweet)</span><span>Recommended</span></div>
+              <div class="option-row"><span>75% (3/4 Sweet)</span><span></span></div>
+              <div class="option-row"><span>100% (Full Sweet)</span><span></span></div>
+            </div>
+          </div>
+
+          <div class="options-card">
+            <h4>Ice Level</h4>
+            <div class="options-list">
+              <div class="option-row"><span>No Ice</span><span></span></div>
+              <div class="option-row"><span>Less Ice</span><span></span></div>
+              <div class="option-row highlighted-opt"><span>Regular Ice</span><span>Default</span></div>
+              <div class="option-row"><span>Extra Ice</span><span></span></div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </div><!-- /container -->
+  </main>
+
+  <!-- ====== MENU PAGE CTA ====== -->
+  <section class="menu-cta-section">
+    <div class="cta-bg"></div>
+    <div class="cta-content">
+      <span class="section-tag">Order Now</span>
+      <h2 class="cta-title">Found your<br><em>perfect sip?</em></h2>
+      <p>Visit any Bubblier location or order ahead. Your drink will be ready.</p>
+      <a href="index.html#contact" class="btn-glow">
+        <span>Find a Location</span>
+        <div class="btn-glow-ring"></div>
+      </a>
+    </div>
+    <div class="cta-floats">
+      <div class="float-bubble b1"></div>
+      <div class="float-bubble b2"></div>
+      <div class="float-bubble b3"></div>
+    </div>
+  </section>
+
+  <!-- ====== FOOTER ====== -->
+  <footer id="contact" class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <p class="footer-logo">BUBBLIER</p>
+          <p class="footer-tagline">Sip the vibe.</p>
+          <p class="footer-desc">Premium bubble tea crafted with love. Find us in your city.</p>
+        </div>
+        <div class="footer-links-group">
+          <h5>Navigate</h5>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="menu.html">Full Menu</a></li>
+            <li><a href="index.html#about">About</a></li>
+            <li><a href="index.html#gallery">Gallery</a></li>
+          </ul>
+        </div>
+        <div class="footer-links-group">
+          <h5>Company</h5>
+          <ul>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Press</a></li>
+            <li><a href="#">Sustainability</a></li>
+            <li><a href="#">Blog</a></li>
+          </ul>
+        </div>
+        <div class="footer-social-group">
+          <h5>Follow us</h5>
+          <div class="social-icons">
+            <a href="#" class="social-icon" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+            </a>
+            <a href="#" class="social-icon" aria-label="TikTok">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M9 12a4 4 0 100 8 4 4 0 000-8z" stroke="currentColor" stroke-width="1.5"/><path d="M13 8c0 4 3 5 5 5V9s-3-.5-5-5H9v11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2024 Bubblier. All rights reserved.</p>
+        <p>Made with ✦ and a lot of boba.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+  <script src="menu.js"></script>
+</body>
+</html>

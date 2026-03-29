@@ -280,67 +280,156 @@
   }
 
   /* ============================================================
-     FIX 3 · GSAP INFINITE MARQUEE LOOP
-     Replaces the glitchy CSS @keyframes marquee animation.
-     Uses GSAP modifiers to wrap items seamlessly.
+     MARQUEE — SCROLL-DIRECTION-REACTIVE INFINITE LOOP
+     ─────────────────────────────────────────────────────────
+     Behaviour:
+       • Scroll DOWN  → track moves LEFT  (normal direction)
+       • Scroll UP    → track moves RIGHT (reverse direction)
+       • No scroll    → gentle constant drift to the left
+       • No visible seam, no jump, buttery smooth
+     Method:
+       • Maintain a cumulative `xPos` variable in pixels
+       • Each gsap.ticker frame: xPos += velocity contribution
+       • velocity decays to a base drift when scroll stops
+       • Wrap: when |xPos| >= one clone width, snap back by that width
+       • All three .marquee-item clones sit at (i * itemW + xPos) mod totalW
   ============================================================ */
   (function initMarquee() {
     var track = document.getElementById("marqueeTrack");
     if (!track) return;
 
-    var items = gsap.utils.toArray(".marquee-item", track);
+    var items = Array.from(track.querySelectorAll(".marquee-item"));
     if (items.length < 2) return;
 
-    var tween = null;
+    var itemW     = 0;   // width of one clone (measured after layout)
+    var xPos      = 0;   // cumulative offset in px (negative = moved left)
+    var velocity  = 0;   // current scroll velocity contribution (px/frame)
+    var BASE_DRIFT = -0.45; // gentle constant leftward drift (px/frame @ 60fps)
+    var lastScrollY = window.scrollY;
+    var lastScrollTime = performance.now();
+    var scrollVel = 0;   // raw scroll velocity (px/frame)
 
-    function getItemWidth() {
-      return items[0].getBoundingClientRect().width;
-    }
-
-    function buildLoop() {
-      if (tween) tween.kill();
-
-      var W = getItemWidth();
-      var totalWidth = W * items.length;
-
-      // Position each item flush end-to-end
+    // ── Measure ──────────────────────────────────────────────
+    function measure() {
+      itemW = items[0].getBoundingClientRect().width;
+      // Lay all clones end-to-end from xPos=0
       items.forEach(function (item, i) {
-        gsap.set(item, { x: W * i });
+        gsap.set(item, { x: i * itemW });
       });
-
-      // Continuously move left; wrap each item individually via modifier
-      tween = gsap.to(items, {
-        x: "-=" + totalWidth,
-        duration: items.length * 8,
-        ease: "none",
-        repeat: -1,
-        modifiers: {
-          x: function (x) {
-            var xNum = parseFloat(x);
-            return gsap.utils.wrap(-W, totalWidth - W, xNum) + "px";
-          },
-        },
-      });
+      xPos = 0;
+      scrollVel = 0;
+      velocity = BASE_DRIFT;
     }
 
-    buildLoop();
+    // ── Track scroll velocity ─────────────────────────────────
+    // We read scroll position on every scroll event and derive a
+    // velocity in px/frame. Positive = scrolled down, negative = up.
+    function onScroll() {
+      var now = performance.now();
+      var dt  = Math.max(now - lastScrollTime, 1);  // ms since last event
+      var dy  = window.scrollY - lastScrollY;       // px scrolled
+      // Convert to px/frame (assume 60fps → 16.67ms per frame)
+      scrollVel = (dy / dt) * 16.67;
+      lastScrollY   = window.scrollY;
+      lastScrollTime = now;
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
 
-    // Velocity-reactive speed — raise timeScale on fast scroll, ease back (FIX 7)
-    var speedTween = null;
-    lenis.on("scroll", function (s) {
-      if (!tween) return;
-      var boost = 1 + Math.min(Math.abs(s.velocity) * 0.08, 3);
-      if (speedTween) speedTween.kill();
-      speedTween = gsap.to(tween, {
-        timeScale: boost, duration: 0.3, ease: "power2.out",
-        onComplete: function () {
-          speedTween = gsap.to(tween, { timeScale: 1, duration: 1.4, ease: "power2.out" });
-        },
+    // ── Per-frame tick ────────────────────────────────────────
+    function tick() {
+      if (!itemW) return;
+
+      // Blend scroll velocity into motion velocity.
+      // scrollVel > 0 → scrolling down → move left (negative x)
+      // scrollVel < 0 → scrolling up   → move right (positive x)
+      var targetVelocity = BASE_DRIFT - scrollVel * 1.6;
+
+      // Clamp so it never goes absurdly fast
+      targetVelocity = Math.max(-8, Math.min(8, targetVelocity));
+
+      // Lerp: smooth easing toward target velocity
+      velocity += (targetVelocity - velocity) * 0.08;
+
+      // Advance position
+      xPos += velocity;
+
+      // Seamless wrap: keep xPos in range [-itemW, 0]
+      var totalW = itemW * items.length;
+      // Normalise xPos into (-totalW, 0] range
+      xPos = ((xPos % totalW) + totalW) % totalW;
+      // Shift so it's always negative (left-biased offset)
+      if (xPos > 0) xPos -= totalW;
+
+      // Apply to each item: natural position + offset, wrap individually
+      items.forEach(function (item, i) {
+        var x = i * itemW + xPos;
+        // If this item has scrolled fully off the left, teleport to the right
+        if (x < -itemW) x += totalW;
+        gsap.set(item, { x: x });
       });
+
+      // Decay scroll velocity toward zero (no new scroll events)
+      scrollVel *= 0.88;
+    }
+
+    // ── Init & start ─────────────────────────────────────────
+    // Wait one rAF for layout to settle before measuring
+    requestAnimationFrame(function () {
+      measure();
+      gsap.ticker.add(tick);
     });
 
-    window.addEventListener("resize", debounce(buildLoop, 200));
+    // Rebuild on resize
+    window.addEventListener("resize", debounce(function () {
+      measure();
+    }, 200));
   })();
+
+  /* ============================================================
+     8. HERO SCROLL DEPTH ZOOM (PART 2)
+  ============================================================ */
+  gsap.registerPlugin(ScrollTrigger);
+
+  var heroVideoEl = document.getElementById("heroVideo");
+  if (heroVideoEl) {
+    gsap.to(heroVideoEl, {
+      scale: 1.14, ease: "none",
+      scrollTrigger: { trigger: "#hero", start: "top top", end: "bottom top", scrub: true },
+    });
+  }
+  var heroCanvasEl = document.getElementById("heroCanvas");
+  if (heroCanvasEl) {
+    gsap.to(heroCanvasEl, {
+      scale: 1.14, ease: "none",
+      scrollTrigger: { trigger: "#hero", start: "top top", end: "bottom top", scrub: true },
+    });
+  }
+
+  /* ============================================================
+     PART 2 — FRAMER-LIKE MICRO-INTERACTIONS
+  ============================================================ */
+
+  // Button press (mousedown → scale 0.95, mouseup → spring back)
+  document.querySelectorAll(".btn-primary, .btn-outline, .btn-glow, .btn-view-menu, .menu-cta").forEach(function (btn) {
+    btn.addEventListener("mousedown", function () {
+      gsap.to(btn, { scale: 0.95, duration: 0.1, ease: "power2.out" });
+    });
+    ["mouseup", "mouseleave"].forEach(function (ev) {
+      btn.addEventListener(ev, function () {
+        gsap.to(btn, { scale: 1, duration: 0.25, ease: "back.out(2)" });
+      });
+    });
+  });
+
+  // Stagger children reveal per section
+  document.querySelectorAll(".features-section, .menu-section, .about-section, .gallery-section, .cta-section").forEach(function (section) {
+    var children = section.querySelectorAll("h2, h3, p, .section-tag, .about-p, .value-item");
+    gsap.fromTo(children,
+      { opacity: 0, y: 28 },
+      { opacity: 1, y: 0, duration: 0.75, ease: "power3.out", stagger: 0.07,
+        scrollTrigger: { trigger: section, start: "top 78%", once: true } }
+    );
+  });
 
   /* ============================================================
      9. FEATURES CARDS — SCROLL REVEAL + TILT
@@ -373,7 +462,7 @@
   }
 
   /* ============================================================
-     10. MENU CARDS — SCROLL REVEAL
+     10. MENU CARDS — SCROLL REVEAL + VIEW FULL MENU (PART 4)
   ============================================================ */
   gsap.fromTo(".menu-section .section-header",
     { opacity: 0, y: 50 },
@@ -385,6 +474,12 @@
     { opacity: 0, y: 70, scale: 0.96 },
     { opacity: 1, y: 0, scale: 1, duration: 0.85, ease: "power3.out", stagger: 0.1,
       scrollTrigger: { trigger: ".menu-grid", start: "top 80%" } }
+  );
+
+  gsap.fromTo(".menu-view-all",
+    { opacity: 0, y: 30 },
+    { opacity: 1, y: 0, duration: 0.8, ease: "power3.out",
+      scrollTrigger: { trigger: ".menu-view-all", start: "top 90%" } }
   );
 
   /* ============================================================
